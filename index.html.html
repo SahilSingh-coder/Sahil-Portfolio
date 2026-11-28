@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sahil Singh – Full-Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080c1c;--bg2:#0f1530;--ink:#eef1ff;--mute:#9aa3c7;--line:#252d57;--a:#5ee7ff;--b:#ffb454;--card:rgba(20,27,60,.62);--hd:'Space Grotesk',system-ui,sans-serif;--bd:'Inter',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+:root[data-theme="light"]{--bg:#f4f6ff;--bg2:#e7ebfb;--ink:#12183a;--mute:#4d5680;--line:#c9d0ee;--a:#0a7fa0;--b:#b25e00;--card:rgba(255,255,255,.75);color-scheme:light}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f6ff;--bg2:#e7ebfb;--ink:#12183a;--mute:#4d5680;--line:#c9d0ee;--a:#0a7fa0;--b:#b25e00;--card:rgba(255,255,255,.75);color-scheme:light}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--bd);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:6px}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(18px,5vw,64px);backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 70%,transparent)}
+nav b{font:700 20px var(--hd);letter-spacing:-.02em}
+nav div{display:flex;gap:clamp(12px,2.4vw,28px);align-items:center;font-size:15px}
+nav a{text-decoration:none;color:var(--mute);transition:color .2s}nav a:hover{color:var(--ink)}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;width:36px;height:36px;cursor:pointer;font-size:16px}
+section{padding:clamp(70px,11vw,130px) clamp(18px,5vw,64px);max-width:1180px;margin:auto}
+h1,h2,h3{font-family:var(--hd);line-height:1.05;margin:0;letter-spacing:-.03em}
+h2{font-size:clamp(32px,5vw,56px);margin-bottom:36px}
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:110px}
+h1{font-size:clamp(46px,10.5vw,128px);font-weight:700}
+h1 span{display:inline-block;opacity:0;transform:translateY(60px) rotateX(-70deg);animation:in .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.grad{background:linear-gradient(100deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font:500 clamp(18px,2.6vw,28px) var(--hd);margin:22px 0 10px;min-height:1.5em}
+.role i{display:inline-block;width:2px;height:1em;background:var(--a);margin-left:4px;vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.lead{max-width:560px;color:var(--mute)}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{padding:13px 24px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-weight:500;transition:transform .2s,background .2s}
+.btn.p{background:var(--a);color:#04111a;border-color:transparent}
+.btn:hover{transform:translateY(-3px)}
+.stats{display:flex;gap:clamp(20px,5vw,56px);flex-wrap:wrap;margin-top:56px;color:var(--mute);font-size:14px}
+.stats b{display:block;font:700 34px var(--hd);color:var(--ink)}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+.about p{margin:0 0 16px;color:var(--mute)}
+.edu{border-left:2px solid var(--line);padding-left:22px}
+.edu div{margin-bottom:24px;position:relative}
+.edu div::before{content:"";position:absolute;left:-29px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--b)}
+.edu small{color:var(--mute);display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:22px;perspective:1100px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;backdrop-filter:blur(10px);transform-style:preserve-3d;transition:transform .15s ease-out,border-color .3s;will-change:transform;position:relative;overflow:hidden}
+.card:hover{border-color:var(--a)}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--a) 22%,transparent),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::after{opacity:1}
+.card h3{font-size:26px;margin-bottom:6px;transform:translateZ(30px)}
+.big{font:700 40px var(--hd);color:var(--b);transform:translateZ(40px);margin:14px 0 2px}
+.card ul{padding-left:18px;color:var(--mute);font-size:15px;margin:14px 0}
+.tags{display:flex;flex-wrap:wrap;gap:7px;transform:translateZ(20px)}
+.tags span,.chips span{font-size:13px;padding:4px 12px;border:1px solid var(--line);border-radius:99px;color:var(--mute)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.skills .card h3{font-size:19px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{color:var(--ink);transition:.2s}.chips span:hover{background:var(--a);color:#04111a;transform:translateY(-3px)}
+.cert{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cert small{color:var(--b)}
+#contact{text-align:center}
+#contact h2{font-size:clamp(38px,8vw,92px)}
+.links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:40px 18px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
+#bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--a),var(--b));z-index:20;width:0}
+#glow{position:fixed;left:0;top:0;width:460px;height:460px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,color-mix(in srgb,var(--a) 13%,transparent),transparent 65%);transform:translate(-50%,-50%)}
+.mq{overflow:hidden;border-block:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 60%,transparent);padding:16px 0;position:relative;z-index:1}
+.mq div{display:flex;gap:44px;width:max-content;animation:mq 32s linear infinite;font:700 22px var(--hd);color:var(--mute)}
+.mq div span:nth-child(3n){color:var(--a)}.mq div span:nth-child(3n+1){color:var(--b)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.soc a{font-size:14px;padding:8px 16px}
+.more{text-align:center;margin-top:34px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.card .btn{display:inline-block;margin-top:12px;padding:8px 18px;font-size:14px;transform:translateZ(30px)}
+@media(max-width:760px){.about{grid-template-columns:1fr}nav div a.h{display:none}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 span,.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="glow" aria-hidden="true"></div>
+<nav><b>SS<span class="grad">.</span></b><div><a class="h" href="#about">About</a><a class="h" href="#projects">Projects</a><a class="h" href="#skills">Skills</a><a class="h" href="#certs">Certifications</a><a href="#contact">Contact</a><button id="theme" aria-label="Toggle theme">◐</button></div></nav>
+
+<header id="hero" style="max-width:1180px;margin:auto;padding-left:clamp(18px,5vw,64px);padding-right:clamp(18px,5vw,64px)">
+<h1 aria-label="Sahil Singh"><span style="animation-delay:.1s">Sahil</span> <span class="grad" style="animation-delay:.3s">Singh</span></h1>
+<div class="role"><span id="typed"></span><i></i></div>
+<p class="lead">I build real-time, full-stack apps: AI chat with streaming, WebRTC video rooms, and fast APIs that hold up under load. Final-year B.Tech student in Kolkata.</p>
+<div class="cta"><a class="btn p" href="#projects">See my projects</a><a class="btn" href="mailto:sahilsingh22x04@gmail.com">Email me</a></div>
+<div class="soc"><a class="btn" href="https://github.com/SahilSingh-coder" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/sahil-singh-739868395" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://leetcode.com/u/itz_sahil_code/" target="_blank" rel="noopener">LeetCode</a></div>
+<div class="stats"><div><b data-n="50" data-s="+">0</b>users in AI chat QA</div><div><b data-n="20" data-s="+">0</b>concurrent video users</div><div><b data-n="40" data-s="%">0</b>faster API responses</div></div>
+</header>
+<div class="mq" aria-hidden="true"><div id="mqi"></div></div>
+
+<main>
+<section id="about"><h2 class="rv">Engineer in the making</h2>
+<div class="about rv"><div>
+<p>I like the parts of web apps that have to keep up with people: sockets, streams, auth, and database queries. My projects go from first commit to a Dockerized deployment with CI/CD.</p>
+<p>Past the MERN stack, I work in Java Spring Boot and keep my CS fundamentals (OOP, DBMS, networks, operating systems) sharp.</p></div>
+<div class="edu"><div><b>B.Tech, Electronics and Communication</b><small>Guru Nanak Institute of Technology · 2023–2027</small></div><div><b>Higher Secondary (12th)</b><small>Shree Jain Vidyalaya · 2022–2023</small></div></div></div></section>
+
+<section id="projects"><h2 class="rv">Projects</h2>
+<div class="grid">
+<article class="card rv"><h3>AI Streaming Chat Assistant</h3><div class="big">50+ users</div><small>zero state conflicts in QA</small>
+<ul><li>Full-stack chat app with Gemini streaming responses.</li><li>Redux Toolkit global state and JWT-protected routes.</li><li>Dockerized MERN deployment with GitHub Actions CI/CD.</li></ul>
+<div class="tags"><span>React</span><span>Redux Toolkit</span><span>Node.js</span><span>MongoDB</span><span>Gemini API</span><span>Docker</span></div></article>
+<article class="card rv"><h3>Video Conferencing Platform</h3><div class="big">20+ live users</div><small>about 30% lower connection latency</small>
+<ul><li>Multi-room video calls over WebRTC with Socket.io signaling.</li><li>Cut latency by refactoring room state and removing redundant socket emissions.</li><li>Event-driven coordination between clients and the signaling server.</li></ul>
+<div class="tags"><span>WebRTC</span><span>Socket.io</span><span>React</span><span>Node.js</span><span>MongoDB</span></div></article>
+<article class="card rv"><h3>Property Rental Management</h3><div class="big">40% faster</div><small>API responses via compound indexes</small>
+<ul><li>CRUD, role-based access control and JWT auth for two user roles.</li><li>Booking APIs and Cloudinary media uploads.</li><li>RESTful flows for listings, users, bookings and media.</li></ul>
+<div class="tags"><span>React</span><span>Express</span><span>MongoDB</span><span>JWT</span><span>Cloudinary</span></div></article>
+</div>
+<div class="more rv"><a class="btn p" href="https://github.com/SahilSingh-coder" target="_blank" rel="noopener">Browse code on GitHub</a><a class="btn" href="https://leetcode.com/u/itz_sahil_code/" target="_blank" rel="noopener">Problem solving on LeetCode</a></div></section>
+
+<section id="skills"><h2 class="rv">Skills</h2>
+<div class="skills">
+<div class="card rv"><h3>Languages</h3><div class="chips"><span>Java</span><span>Python</span><span>JavaScript</span></div></div>
+<div class="card rv"><h3>Frontend</h3><div class="chips"><span>React.js</span><span>Redux Toolkit</span><span>HTML</span><span>CSS</span><span>Bootstrap</span><span>Tailwind CSS</span></div></div>
+<div class="card rv"><h3>Backend</h3><div class="chips"><span>Node.js</span><span>Express.js</span><span>Spring Boot</span><span>REST APIs</span><span>EJS</span><span>Middleware</span></div></div>
+<div class="card rv"><h3>Databases</h3><div class="chips"><span>MongoDB</span><span>SQL</span></div></div>
+<div class="card rv"><h3>DevOps and tools</h3><div class="chips"><span>Git</span><span>GitHub</span><span>Docker</span><span>GitHub Actions</span><span>AWS</span><span>Terminal</span></div></div>
+<div class="card rv"><h3>CS fundamentals</h3><div class="chips"><span>OOP</span><span>DBMS</span><span>Computer Networks</span><span>Operating Systems</span></div></div>
+</div></section>
+
+<section id="certs"><h2 class="rv">Certifications and job simulations</h2>
+<div class="grid">
+<article class="card rv"><div class="cert"><h3 style="font-size:22px">Hewlett Packard Enterprise</h3><small>Forage · Sept 2026</small></div><p style="color:var(--mute)">Software engineering simulation. Proposed a RESTful employee-management service, built it with Java Spring Boot (HTTP requests and JSON uploads), and wrote unit tests.</p><a class="btn" href="https://drive.google.com/file/d/15rHBQiA3M9COiWGCiAOkGhF3s37rfQZw/view?usp=drivesdk" target="_blank" rel="noopener">View certificate</a></article>
+<article class="card rv"><div class="cert"><h3 style="font-size:22px">Deloitte Australia</h3><small>Forage · Sept 2026</small></div><p style="color:var(--mute)">Technology simulation. Produced a dashboard proposal from business requirements.</p><a class="btn" href="https://drive.google.com/file/d/1zcFVo9B0hmA-WRLBmdGI-IR-SuuTgDdk/view?usp=drivesdk" target="_blank" rel="noopener">View certificate</a></article>
+</div></section>
+
+<section id="contact"><h2 class="rv">Let’s build something <span class="grad">together</span></h2>
+<p class="lead rv" style="margin:auto">Open to internships and junior full-stack roles.</p>
+<div class="links rv"><a class="btn p" href="mailto:sahilsingh22x04@gmail.com">sahilsingh22x04@gmail.com</a><a class="btn" href="tel:+916291621812">+91 62916 21812</a><a class="btn" href="https://github.com/SahilSingh-coder" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/sahil-singh-739868395" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://leetcode.com/u/itz_sahil_code/" target="_blank" rel="noopener">LeetCode</a></div></section>
+</main>
+<footer>© 2026 Sahil Singh · <a href="https://github.com/SahilSingh-coder" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/sahil-singh-739868395" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://leetcode.com/u/itz_sahil_code/" target="_blank" rel="noopener">LeetCode</a></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// theme
+var root=document.documentElement,tb=document.getElementById('theme');
+tb.onclick=function(){var l=getComputedStyle(root).colorScheme==='light';root.dataset.theme=l?'dark':'light';recolor()};
+// typed roles
+var roles=['Full-stack developer','Real-time systems builder','MERN and Spring Boot engineer'],ri=0,ci=0,del=false,t=document.getElementById('typed');
+function type(){var w=roles[ri];t.textContent=w.slice(0,ci);
+if(rm){t.textContent=w;return}
+if(!del&&ci++===w.length){del=true;return setTimeout(type,1400)}
+if(del&&--ci===0){del=false;ri=(ri+1)%roles.length}
+setTimeout(type,del?30:70)}type();
+// reveal + counters
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+document.querySelectorAll('[data-n]').forEach(function(el){var n=+el.dataset.n,sf=el.dataset.s,s=null;
+function f(ts){s=s||ts;var p=Math.min((ts-s)/1400,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+sf;if(p<1)requestAnimationFrame(f)}
+if(rm){el.textContent=n+sf}else setTimeout(function(){requestAnimationFrame(f)},900)});
+// tilt cards
+document.querySelectorAll('.card').forEach(function(c){
+c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');
+if(!rm&&e.pointerType==='mouse')c.style.transform='rotateY('+(x-.5)*14+'deg) rotateX('+(.5-y)*14+'deg) translateZ(6px)'});
+c.addEventListener('pointerleave',function(){c.style.transform=''})});
+// scroll bar
+var bar=document.getElementById('bar');
+addEventListener('scroll',function(){bar.style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%'},{passive:true});
+// marquee
+var tk=['React','Node.js','Express','MongoDB','WebRTC','Socket.io','Redux Toolkit','Docker','GitHub Actions','Spring Boot','JWT','AWS','Java','Python','Tailwind'],mi=document.getElementById('mqi');
+mi.innerHTML=tk.concat(tk).map(function(x){return '<span>'+x+'</span>'}).join('');
+if(rm)mi.style.animation='none';
+// cursor glow + magnetic buttons
+var gl=document.getElementById('glow'),fine=matchMedia('(pointer:fine)').matches;
+if(fine&&!rm){addEventListener('pointermove',function(e){gl.style.transform='translate('+(e.clientX-230)+'px,'+(e.clientY-230)+'px)'});
+document.querySelectorAll('.btn').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+(e.clientX-r.left-r.width/2)*.18+'px,'+(e.clientY-r.top-r.height/2)*.3+'px)'});b.addEventListener('pointerleave',function(){b.style.transform=''})})}else gl.style.display='none';
+// 3D scene
+if(!window.THREE)return;
+var cv=document.getElementById('bg'),R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(55,1,.1,100);C.position.z=7;
+var grp=new THREE.Group();S.add(grp);
+var mA=new THREE.MeshBasicMaterial({wireframe:true,transparent:true,opacity:.55});
+var core=new THREE.Mesh(new THREE.IcosahedronGeometry(2.1,1),mA);grp.add(core);
+var mB=new THREE.MeshBasicMaterial({wireframe:true,transparent:true,opacity:.35});
+var inner=new THREE.Mesh(new THREE.OctahedronGeometry(1.1,0),mB);grp.add(inner);
+var mC=new THREE.MeshBasicMaterial({transparent:true,opacity:.6});
+var ring=new THREE.Mesh(new THREE.TorusGeometry(3.2,.012,8,120),mC);ring.rotation.x=1.2;grp.add(ring);
+var ring2=new THREE.Mesh(new THREE.TorusGeometry(3.7,.012,8,120),mC);ring2.rotation.y=1.2;grp.add(ring2);
+var N=700,pos=new Float32Array(N*3);
+for(var i=0;i<N;i++){var r=4+Math.random()*10,a=Math.random()*6.283,b=Math.acos(2*Math.random()-1);pos[i*3]=r*Math.sin(b)*Math.cos(a);pos[i*3+1]=r*Math.sin(b)*Math.sin(a);pos[i*3+2]=r*Math.cos(b)}
+var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+var pm=new THREE.PointsMaterial({size:.04,transparent:true,opacity:.8});var pts=new THREE.Points(pg,pm);S.add(pts);
+function recolor(){var cs=getComputedStyle(root),a=cs.getPropertyValue('--a').trim(),b=cs.getPropertyValue('--b').trim();
+mA.color.set(a);mB.color.set(b);mC.color.set(b);pm.color.set(a)}
+setTimeout(recolor,0);
+var mx=0,my=0;addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function size(){R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();grp.position.x=innerWidth>760?2.6:0;grp.scale.setScalar(innerWidth>760?1:.7)}
+size();addEventListener('resize',size);
+var clk=new THREE.Clock();
+function loop(){var t=clk.getElapsedTime(),sy=scrollY/innerHeight;
+core.rotation.y=t*.15+sy;core.rotation.x=t*.08;inner.rotation.y=-t*.4;inner.rotation.z=t*.3;
+ring.rotation.z=t*.2;ring2.rotation.x=t*.15;pts.rotation.y=t*.02+sy*.3;
+grp.rotation.y+=(mx*1.2-grp.rotation.y)*.05;grp.rotation.x+=(my*.8-grp.rotation.x)*.05;
+grp.position.y=sy*1.2;
+R.render(S,C);if(!rm)requestAnimationFrame(loop)}
+loop();
+})();
+</script>
+</body>
+</html>
